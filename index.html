@@ -172,7 +172,8 @@ figcaption { margin-top: 9px; color: var(--mute); max-width: 44ch; }
 .strip.fit figure { flex: var(--ar) 1 0; min-width: 0; }
 .strip.fit .shot { aspect-ratio: var(--ar); }
 .progress { margin: clamp(40px, 7vh, 80px) 0 0; color: var(--mute); font-weight: 400; }
-.progress + .strip { margin-top: 14px; }
+.progress + .strip { margin-top: 14px; max-width: 78%; }
+@media (max-width: 720px) { .progress + .strip { max-width: none; } }
 
 /* drawings: live 3D on the page */
 .drawing { margin-top: clamp(40px, 7vh, 84px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
@@ -653,7 +654,7 @@ figcaption { margin-top: 9px; color: var(--mute); max-width: 44ch; }
         </div>
         <h3 class="note progress">Progress so far</h3>
         <div class="strip fit progress-strip">
-          <figure class="landscape" style="--ar:1.36"><a class="shot" href="assets/robot-v2-circuit.webp" target="_blank" rel="noopener" style="background:#fff;display:block"><img loading="lazy" src="assets/robot-v2-circuit.webp" width="1850" height="1360" alt="Version two circuit diagram: a 7.4 V battery and buck converter feed 5 V to the ESP32 and PCA9685 servo driver, and a power and signal board shares 3.3 V and the I2C bus with the IMU and two OLED displays" style="object-fit:contain"></a><figcaption class="note">My new circuit diagram. Open it to see it full size.</figcaption></figure>
+          <figure class="landscape" style="--ar:1.36"><div class="shot" style="background:#fff"><img loading="lazy" src="assets/robot-v2-circuit.webp" width="1850" height="1360" alt="Version two circuit diagram: a 7.4 V battery and buck converter feed 5 V to the ESP32 and PCA9685 servo driver, and a power and signal board shares 3.3 V and the I2C bus with the IMU and two OLED displays" style="object-fit:contain"></div><figcaption class="note">My new circuit diagram.</figcaption></figure>
           <figure class="landscape" style="--ar:1.333"><div class="shot"><img loading="lazy" src="assets/robot-v2-chassis.webp" width="1280" height="960" alt="The new white 3D printed chassis seen from above, with servo mounts at each corner"></div><figcaption class="note">We printed a new chassis with hole corrections and updated geometry.</figcaption></figure>
           <figure style="--ar:.75"><div class="shot"><img loading="lazy" src="assets/robot-v2-electronics.webp" width="960" height="1280" alt="An ESP32 on perf board wired to the power board, an OLED display on a plug-in connector, a buck converter and a power switch"></div><figcaption class="note">Tested the ESP32 on perf board, along with new detachable connections for the eyes.</figcaption></figure>
         </div>
